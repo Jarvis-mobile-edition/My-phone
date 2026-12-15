@@ -87,6 +87,11 @@ enum class AppLanguage(val tag: String?, val speechTag: String?) {
         /** 语言标签对应哪一项:见 [fromTag];标签里没写文字体系时,按 ICU 的常见写法补出来。 */
         fun fromTag(tag: String?): AppLanguage = fromTag(tag) { ULocale.addLikelySubtags(ULocale.forLanguageTag(it)).script }
 
+        /** First launch defaults to English, while preserving an explicit language choice made later. */
+        fun ensureDefaultEnglish(context: Context) {
+            if (!hasPrompted(context)) set(context, English)
+        }
+
         /**
          * 中文按文字体系分:写的或 [likelyScript] 补出的是 Hant 就是繁體中文,别的中文是简体中文;
          * 其他语言按语言代码对上一项(地区不管),对不上的是英文。以前选「中文」存下的 zh-Hans 仍是简体中文。
